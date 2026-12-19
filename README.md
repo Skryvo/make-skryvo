@@ -1,9 +1,9 @@
 # Skryvo for Make
 
 The source of Skryvo's custom app for [Make](https://www.make.com): every component as JSON, ready to load into
-Make's app builder. With it, a scenario can draft posts, emails and listings in a brand's voice, design a post's
-picture, plan and write articles, schedule approved posts, publish articles to a blog, and start when a post
-publishes or fails, an article is ready or a post's results come in.
+Make's app builder. With it, a scenario can write, design and schedule your social posts in your brand's voice,
+write fact-checked articles and publish them to your blog, and start when a post publishes or fails, an article
+is ready or a post's results come in.
 
 [Skryvo](https://skryvo.ai) is a hosted AI content platform, a paid service with a 7-day free trial on Hobby and
 Pro (https://skryvo.ai/pricing/). Docs: https://skryvo.ai/docs/
@@ -47,13 +47,15 @@ Write a post never publishes. Schedule a post publishes exactly the text it is g
 | `planArticle` | Action | Plan an article | Creates an article plan with a headline, outline, search phrase and questions for you to answer. |
 | `writeArticle` | Action | Write an article | Starts writing an article from a plan, using two generations. Use Watch events (Article ready) or Get an article for the result. |
 | `publishArticle` | Action | Publish an article | Schedules a finished article to a connected blog, or sends it there now as a draft to review. |
-| `searchContent` | Search | Search content | Returns earlier articles, posts, emails, listings or ads, newest first. |
-| `writeEmail` | Action | Write an email | Writes subject lines, a preheader, the body and a call to action in the brand's voice. Nothing is sent. |
-| `writeListing` | Action | Write a product listing | Writes a title, description and feature bullets for a marketplace from one to ten features. |
+| `searchContent` | Search | Search content | Returns earlier articles or posts, newest first. |
 | `listBrands` | Search | List brands | Returns the brands this key can use. |
 | `listChannels` | Search | List channels | Returns the connected channels and what each one takes. |
 | `getBalance` | Action | Get the balance | Returns the generations, image credits and article plans left this month. |
 | `makeApiCall` | Universal | Make an API call | Performs an arbitrary authorized API call. |
+
+`writeEmail` and `writeListing` are shut down, because Skryvo no longer writes emails or product listings. Make does not
+delete a module from a published app, so both stay in the Other group marked "(deprecated)" and stop with an error that
+says why.
 
 Dropdowns for brands, channels, blogs, platforms, posts and articles come from six RPCs (`app/rpcs/`); the post and
 article pickers open in map mode, so an ID from an earlier module can be mapped instead. The app raises Make's
@@ -114,9 +116,10 @@ MAKE_API_KEY=… MAKE_ZONE=us2.make.com npm run load -- skryvo-j39n9s 1 --check 
 
 It sets the app's base, common data and icon; finds or creates the connection and webhook by label (Make names
 them, and the script links components to those names, not the ones in `app.json`); creates the RPCs and modules
-that are missing; writes every section that differs; switches each module's visibility on; sets the groups; then
-reads everything back and exits non-zero on any difference. Running it again changes nothing. It never publishes
-the app or requests review, and it cannot change a module's type: delete the module in Make first.
+that are missing; writes every section that differs; switches each module's visibility on; marks the modules
+`app.json` calls deprecated as deprecated; sets the groups; then reads everything back and exits non-zero on any
+difference. Running it again changes nothing. It never publishes the app or requests review, and it cannot
+change a module's type: delete the module in Make first.
 
 `test/openapi.json` is Skryvo's published API description (`https://api.skryvo.ai/openapi.json`). A test fails when a
 module calls a route it lacks, sends a field its request does not have, or leaves out a required one.

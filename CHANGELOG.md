@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.0
+
+- Removed the email, product listing and ad copy actions: Skryvo no longer writes them.
+- Write an email and Write a product listing are marked (deprecated), sit in the Other group and stop with an error
+  that says so. Make does not delete a published module, so scenarios that use them see the reason.
+- Search content returns articles and posts; the email, listing and ad kinds are gone.
+
 ## 1.0.1 (approved by Make, 25 Nov 2026)
 
 - Make an API call stays on `https://api.skryvo.ai/api/`, takes headers, and merges its query string and headers

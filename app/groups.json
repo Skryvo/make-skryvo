@@ -26,11 +26,9 @@
     ]
   },
   {
-    "label": "Writing",
+    "label": "Content",
     "modules": [
-      "searchContent",
-      "writeEmail",
-      "writeListing"
+      "searchContent"
     ]
   },
   {
@@ -44,7 +42,9 @@
   {
     "label": "Other",
     "modules": [
-      "makeApiCall"
+      "makeApiCall",
+      "writeEmail",
+      "writeListing"
     ]
   }
 ]

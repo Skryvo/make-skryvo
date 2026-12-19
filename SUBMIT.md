@@ -62,8 +62,8 @@ Then paste, from `app/modules/<name>/`: Communication `api.json` (the instant tr
 | 10 | `writeArticle` | Action | Write an article | Create | connection Skryvo |
 | 11 | `publishArticle` | Action | Publish an article | Create | connection Skryvo |
 | 12 | `searchContent` | Search | Search content | Read | connection Skryvo |
-| 13 | `writeEmail` | Action | Write an email | Create | connection Skryvo |
-| 14 | `writeListing` | Action | Write a product listing | Create | connection Skryvo |
+| 13 | `writeEmail` | Action | Write an email (deprecated) | Create | connection Skryvo |
+| 14 | `writeListing` | Action | Write a product listing (deprecated) | Create | connection Skryvo |
 | 15 | `listBrands` | Search | List brands | Read | connection Skryvo |
 | 16 | `listChannels` | Search | List channels | Read | connection Skryvo |
 | 17 | `getBalance` | Action | Get the balance | Read | connection Skryvo |

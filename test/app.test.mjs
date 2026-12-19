@@ -48,14 +48,14 @@ test("names, labels and descriptions follow Make's conventions", () => {
   for (const m of app.modules) {
     assert.match(m.name, /^[a-zA-Z][0-9a-zA-Z]+[0-9a-zA-Z]$/, m.name);
     assert.ok(m.name.length >= 3 && m.name.length <= 48, m.name);
-    assert.match(m.label, /^[A-Z][a-z]+( [a-z]+| API)*$/, `${m.name}: sentence case "${m.label}"`);
+    assert.match(m.label, /^[A-Z][a-z]+( [a-z]+| API)*( \(deprecated\))?$/, `${m.name}: sentence case "${m.label}"`);
     assert.match(m.description, /^[A-Z][a-z]+s .*\.$/, `${m.name}: third person, ends with a period`);
   }
   assert.match(app.name, /^[a-z][0-9a-z-]+[0-9a-z]$/);
 });
 
 test("every module calls a route in the published spec and sends only its fields", () => {
-  for (const m of app.modules.filter((x) => x.typeId !== 10 && x.typeId !== 12)) {
+  for (const m of app.modules.filter((x) => x.typeId !== 10 && x.typeId !== 12 && !x.deprecated)) {
     const api = read(`modules/${m.name}/api.json`);
     const op = specOperation(api.method, api.url);
     assert.ok(op, `${m.name} calls ${api.method} ${api.url}, which the spec lacks`);
@@ -68,6 +68,20 @@ test("every module calls a route in the published spec and sends only its fields
     }
     const query = (op.parameters ?? []).filter((p) => p.in === "query").map((p) => p.name);
     for (const key of Object.keys(api.qs ?? {})) assert.ok(query.includes(key), `${m.name} sends query "${key}"`);
+  }
+});
+
+test("a deprecated module calls nothing, stops with the reason and sits in Other", () => {
+  const retired = app.modules.filter((m) => m.deprecated);
+  assert.deepEqual(retired.map((m) => m.name).sort(), ["writeEmail", "writeListing"]);
+  const other = read("groups.json").find((g) => g.label === "Other");
+  for (const m of retired) {
+    const api = read(`modules/${m.name}/api.json`);
+    assert.match(m.label, / \(deprecated\)$/, m.name);
+    assert.equal(api.url, undefined, m.name);
+    assert.equal(api.response.valid.condition, "{{'a' === 'b'}}", m.name);
+    assert.match(api.response.valid.message, /^Skryvo no longer writes /, m.name);
+    assert.ok(other.modules.includes(m.name), m.name);
   }
 });
 

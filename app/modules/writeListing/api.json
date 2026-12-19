@@ -1,9 +1,8 @@
 {
-  "url": "/listings",
-  "method": "POST",
-  "body": {
-    "{{...}}": "{{omit(parameters; \"keywords\")}}",
-    "keywords": "{{join(parameters.keywords; \", \")}}"
-  },
-  "response": {}
+  "response": {
+    "valid": {
+      "condition": "{{'a' === 'b'}}",
+      "message": "Skryvo no longer writes product listings, so this module has been shut down. Remove it from your scenario."
+    }
+  }
 }

@@ -5,27 +5,15 @@
     "label": "Kind",
     "options": [
       {
-        "label": "Ad",
-        "value": "ad"
-      },
-      {
         "label": "Article",
         "value": "article"
-      },
-      {
-        "label": "Email",
-        "value": "email"
-      },
-      {
-        "label": "Listing",
-        "value": "listing"
       },
       {
         "label": "Post",
         "value": "post"
       }
     ],
-    "help": "The kind of content to return. Left empty, every kind."
+    "help": "The kind of content to return. Left empty, both."
   },
   {
     "name": "limit",

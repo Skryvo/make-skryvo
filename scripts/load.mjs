@@ -177,6 +177,7 @@ async function main() {
         log(`set ${s.kind} ${s.name ?? app} ${s.section}`);
       }
     }
+    for (const m of manifest.modules) if (m.deprecated) await call("POST", `/sdk/apps/${app}/${version}/modules/${m.name}/deprecate`);
     for (const m of manifest.modules) if (!modules.get(m.name)?.public) await call("POST", `/sdk/apps/${app}/${version}/modules/${m.name}/public`);
   }
 

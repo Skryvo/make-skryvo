@@ -1,7 +1,7 @@
 {
   "name": "skryvo",
   "label": "Skryvo",
-  "description": "Write posts, articles, emails and listings in a brand's voice, design their pictures, and schedule them to connected channels.",
+  "description": "Write, design and schedule your social posts in your brand's voice, and write fact-checked articles and publish them to your blog.",
   "theme": "#2563EB",
   "language": "en",
   "connection": {
@@ -140,25 +140,27 @@
       "name": "searchContent",
       "typeId": 9,
       "label": "Search content",
-      "description": "Returns earlier articles, posts, emails, listings or ads, newest first.",
+      "description": "Returns earlier articles or posts, newest first.",
       "crud": "read",
       "connection": "skryvo"
     },
     {
       "name": "writeEmail",
       "typeId": 4,
-      "label": "Write an email",
-      "description": "Writes subject lines, a preheader, the body and a call to action in the brand's voice. Nothing is sent.",
+      "label": "Write an email (deprecated)",
+      "description": "Stops with an error: Skryvo no longer writes emails.",
       "crud": "create",
-      "connection": "skryvo"
+      "connection": "skryvo",
+      "deprecated": true
     },
     {
       "name": "writeListing",
       "typeId": 4,
-      "label": "Write a product listing",
-      "description": "Writes a title, description and feature bullets for a marketplace from one to ten features.",
+      "label": "Write a product listing (deprecated)",
+      "description": "Stops with an error: Skryvo no longer writes product listings.",
       "crud": "create",
-      "connection": "skryvo"
+      "connection": "skryvo",
+      "deprecated": true
     },
     {
       "name": "listBrands",

@@ -1,6 +1,8 @@
 {
-  "url": "/emails",
-  "method": "POST",
-  "body": "{{parameters}}",
-  "response": {}
+  "response": {
+    "valid": {
+      "condition": "{{'a' === 'b'}}",
+      "message": "Skryvo no longer writes emails, so this module has been shut down. Remove it from your scenario."
+    }
+  }
 }
