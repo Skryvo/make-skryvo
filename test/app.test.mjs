@@ -71,14 +71,15 @@ test("every module calls a route in the published spec and sends only its fields
   }
 });
 
-test("a deprecated module calls nothing, stops with the reason and sits in Other", () => {
+test("a deprecated module reaches no route of the API, stops with the reason and sits in Other", () => {
   const retired = app.modules.filter((m) => m.deprecated);
   assert.deepEqual(retired.map((m) => m.name).sort(), ["writeEmail", "writeListing"]);
   const other = read("groups.json").find((g) => g.label === "Other");
   for (const m of retired) {
     const api = read(`modules/${m.name}/api.json`);
     assert.match(m.label, / \(deprecated\)$/, m.name);
-    assert.equal(api.url, undefined, m.name);
+    assert.equal(api.url, "https://api.skryvo.ai/health", m.name);
+    assert.equal(api.response.error.message, api.response.valid.message, m.name);
     assert.equal(api.response.valid.condition, "{{'a' === 'b'}}", m.name);
     assert.match(api.response.valid.message, /^Skryvo no longer writes /, m.name);
     assert.ok(other.modules.includes(m.name), m.name);

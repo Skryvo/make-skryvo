@@ -1,7 +1,12 @@
 {
+  "url": "https://api.skryvo.ai/health",
+  "method": "GET",
   "response": {
     "valid": {
       "condition": "{{'a' === 'b'}}",
+      "message": "Skryvo no longer writes emails, so this module has been shut down. Remove it from your scenario."
+    },
+    "error": {
       "message": "Skryvo no longer writes emails, so this module has been shut down. Remove it from your scenario."
     }
   }
