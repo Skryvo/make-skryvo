@@ -6,6 +6,8 @@
 - Write an email and Write a product listing are marked (deprecated), sit in the Other group and stop with an error
   that says so. Make does not delete a published module, so scenarios that use them see the reason.
 - Search content returns articles and posts; the email, listing and ad kinds are gone.
+- New events to start from: a lead marked, a channel that needs reconnecting, an approval waiting, an inbox message
+  that needs a person, and a post taking off.
 
 ## 1.0.1 (approved by Make, 25 Nov 2026)
 

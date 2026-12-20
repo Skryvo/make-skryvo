@@ -25,6 +25,26 @@
       {
         "label": "Results ready",
         "value": "results.ready"
+      },
+      {
+        "label": "Lead marked",
+        "value": "lead.created"
+      },
+      {
+        "label": "Channel needs reconnecting",
+        "value": "channel.disconnected"
+      },
+      {
+        "label": "Approval waiting",
+        "value": "approval.waiting"
+      },
+      {
+        "label": "Inbox message needs a person",
+        "value": "inbox.needs_person"
+      },
+      {
+        "label": "Post taking off",
+        "value": "post.taking_off"
       }
     ],
     "help": "The events that start this scenario. Skryvo sends each one as it happens."
